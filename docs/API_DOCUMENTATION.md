@@ -1,4 +1,4 @@
-# GLGS API (MERN server) — `/api/v1`
+# Shri Sanjay Jewellers API (MERN server) — `/api/v1`
 
 Every reply is JSON:
 
@@ -19,7 +19,7 @@ Inputs typed by people (amounts, weights) may be sent as text like `"1,250.50"` 
 | Login    | `POST /auth/login { login, password }` → `{ access_token, user }` or `{ mfa_token }`                                                                                                                                                                                                                         |
 | 2FA code | `POST /auth/login/2fa { mfa_token, code \| backup_code }`                                                                                                                                                                                                                                                    |
 | Use      | header `Authorization: Bearer <access_token>` (15 min)                                                                                                                                                                                                                                                       |
-| Renew    | `POST /auth/refresh` — uses the httpOnly cookie `glgs_rt` (path `/api/v1/auth`), rotated on every use                                                                                                                                                                                                        |
+| Renew    | `POST /auth/refresh` — uses the httpOnly cookie `ssj_rt` (path `/api/v1/auth`), rotated on every use                                                                                                                                                                                                         |
 | End      | `POST /auth/logout`                                                                                                                                                                                                                                                                                          |
 | Forgot   | `POST /auth/password/forgot { email }` (same answer for any email; 5 per 15 min per IP) → mail with `APP_URL/reset-password?token=…` (30 min, once); `POST /auth/password/reset { token, password }` ends all logins of that user; 2FA still asked. `GET /auth/status` has `email_reset` when SMTP is set up |
 | Self     | `GET /auth/me`, `POST /auth/password { current, password }`, `POST /auth/2fa/setup`, `POST /auth/2fa/enable { code }`                                                                                                                                                                                        |

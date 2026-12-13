@@ -10,7 +10,7 @@ checkProdEnv();
 let server;
 connectDb()
   .then(() => {
-    server = createApp().listen(env.port, () => logger.info(`GLGS server chal raha hai: http://localhost:${env.port}`));
+    server = createApp().listen(env.port, () => logger.info(`Shri Sanjay Jewellers server chal raha hai: http://localhost:${env.port}`));
     startJobs();
   })
   .catch(e => {

@@ -9,7 +9,7 @@ export function startJobs() {
   if (env.backupDir === 'off' || env.isTest) return;
   const check = async () => {
     try {
-      if (!listBackups().some(b => b.name.startsWith(`glgs-${todayIST()}`))) {
+      if (!listBackups().some(b => b.name.startsWith(`ssj-${todayIST()}`))) {
         const b = await makeBackup({ kind: 'auto' });
         logger.info('Roz ka backup bana', { name: b.name, rows: b.rows, offsite: b.offsite });
       }

@@ -177,7 +177,7 @@ describe('quotation, purchase, advance, stock', () => {
     expect(r.status).toBe(409);
     expect(r.body.error.code).toBe('quote_closed');
     const inv = data(await owner('post', `/invoices/${q.id}/convert`, { override: true, payments: [{ mode: 'upi', amount: '109747' }] }));
-    expect(inv.number).toMatch(/^GLGS|\//);
+    expect(inv.number).toMatch(/\//);
   });
   test('bill keeps the shop details it was made with; register filters', async () => {
     const bill = data(await staff('post', '/invoices', { lines: [haar], customer: ram, payments: [{ mode: 'card', amount: '1000' }] }));

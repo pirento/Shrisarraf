@@ -21,7 +21,6 @@ const FIELDS = {
       email: 'Email',
       gstin: 'GSTIN',
       pan: 'PAN',
-      llpin: 'LLPIN',
       proprietor: 'Proprietor',
       website: 'Website',
       state_name: 'State',

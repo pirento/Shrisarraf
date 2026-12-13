@@ -1,44 +1,58 @@
-// Letterhead for every printed document: title line, then one boxed frame (like the shop's old bills).
-// pairs: [label, value] cells on the right (invoice no, date, ...).
-export default function DocHeader({ s, title, copy = '', pairs = [] }) {
+// "Label : value" rows, as on the shop's reference bill.
+const KV = ({ rows }) => (
+  <table className="kv">
+    <tbody>
+      {rows
+        .filter(([k, v]) => k && v)
+        .map(([k, v]) => (
+          <tr key={k}>
+            <th>{k}</th>
+            <td>: {v}</td>
+          </tr>
+        ))}
+    </tbody>
+  </table>
+);
+
+// Letterhead for every printed document (shop's reference bill style): shop details as "label : value" + logo,
+// then customer rows (left) and number / date (right), then the title. Without customer rows the pairs go on the left.
+export default function DocHeader({ s, title, copy = '', left = [], pairs = [] }) {
   const sh = s.shop,
-    cells = pairs.filter(([k]) => k);
+    cust = left.length > 0;
   return (
-    <>
-      <div className="tx-title">
-        <span />
-        <h2>{title}</h2>
-        <span className="copy">{copy}</span>
-      </div>
-      <div className="box cols head">
-        <div className="shop">
-          <img src={sh.logo || '/logo.svg'} alt="" />
-          <div>
-            <h1>{sh.name}</h1>
-            <div>{sh.address}</div>
-            {(sh.phone || sh.email) && <div>{[sh.phone && 'Phone: ' + sh.phone, sh.email].filter(Boolean).join(' · ')}</div>}
-            {sh.gstin && (
-              <div>
-                GSTIN: <b>{sh.gstin}</b>
-                {sh.pan && ' · PAN: ' + sh.pan}
-                {sh.llpin && ' · LLPIN: ' + sh.llpin}
-              </div>
-            )}
-            <div>
-              State: {sh.state_code}-{sh.state_name}
-            </div>
-          </div>
+    <header className="nv-head">
+      <div className="nv-top">
+        <div>
+          <h1>{sh.name}</h1>
+          {sh.tagline && <div className="nv-tag">{sh.tagline}</div>}
+          <KV
+            rows={[
+              ['State', sh.state_name],
+              ['State Code', sh.state_code],
+              ['GSTIN', sh.gstin],
+              ['PAN', sh.pan],
+              ['Address', sh.address],
+              ['Phone', sh.phone],
+              ['Email', sh.email],
+            ]}
+          />
         </div>
-        <div className={`meta ${cells.length % 2 ? 'odd' : ''}`}>
-          {cells.map(([k, v], i) => (
-            <div key={k} className={cells.length % 2 && i === cells.length - 1 ? 'wide' : ''}>
-              <span>{k}</span>
-              <b>{v}</b>
-            </div>
-          ))}
-        </div>
+        <img src={sh.logo || '/logo.svg'} alt="" />
       </div>
-    </>
+      <div className="nv-tx">
+        <div>
+          {(cust || copy) && (
+            <div className="nv-sec">
+              {cust && 'Customer Transactions'}
+              {copy && <span>{copy}</span>}
+            </div>
+          )}
+          <KV rows={cust ? left : pairs} />
+        </div>
+        {cust && <KV rows={pairs} />}
+      </div>
+      <h2 className="nv-title">{title}</h2>
+    </header>
   );
 }
 

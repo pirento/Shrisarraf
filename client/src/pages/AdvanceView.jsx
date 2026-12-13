@@ -113,7 +113,7 @@ export default function AdvanceView() {
           <p className="err">{err}</p>
         </form>
       )}
-      <div className="doc inv">
+      <div className="doc inv nv">
         <DocHeader
           s={S}
           title="Advance Receipt"

@@ -10,7 +10,6 @@ export const DEFAULT_SETTINGS = {
     email: 'ssj.bst@gmail.com',
     gstin: '09EANPK1505B1Z0',
     pan: 'EANPK1505B',
-    llpin: '',
     proprietor: 'Sanjay Kumar',
     website: 'shrisarraf.com',
     state_name: 'Uttar Pradesh',

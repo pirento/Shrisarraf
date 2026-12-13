@@ -1,5 +1,5 @@
 // The printed invoice / quotation (+ assurance page and credit note). Also used for the unsaved preview.
-import { lines2list, SignBox } from './DocHeader.jsx';
+import DocHeader, { lines2list, SignBox } from './DocHeader.jsx';
 import { M, W, dmy, addDays, MODE_NAME } from '../utils/format.js';
 
 export const COPIES = ['Original for recipient', 'Duplicate', 'Office copy'];
@@ -21,61 +21,6 @@ const Gst = ({ x, pct }) =>
       <R k={`SGST ${pct / 2}%`} v={M(x.sgst)} />
     </>
   );
-
-// "Label : value" rows, as on the shop's reference bill.
-const KV = ({ rows }) => (
-  <table className="kv">
-    <tbody>
-      {rows
-        .filter(([k, v]) => k && v)
-        .map(([k, v]) => (
-          <tr key={k}>
-            <th>{k}</th>
-            <td>: {v}</td>
-          </tr>
-        ))}
-    </tbody>
-  </table>
-);
-
-// Letterhead for invoice / quotation / credit note: shop details + logo, then customer (left) and bill no / date (right),
-// then the title over the table.
-function InvHeader({ s, title, copy = '', left = [], pairs = [] }) {
-  const sh = s.shop;
-  return (
-    <header className="nv-head">
-      <div className="nv-top">
-        <div>
-          <h1>{sh.name}</h1>
-          {sh.tagline && <div className="nv-tag">{sh.tagline}</div>}
-          <KV
-            rows={[
-              ['State', sh.state_name],
-              ['State Code', sh.state_code],
-              ['GSTIN', sh.gstin],
-              ['PAN', sh.pan],
-              ['Address', sh.address],
-              ['Phone', sh.phone],
-              ['Email', sh.email],
-            ]}
-          />
-        </div>
-        <img src={sh.logo || '/logo.svg'} alt="" />
-      </div>
-      <div className="nv-tx">
-        <div>
-          <div className="nv-sec">
-            Customer Transactions
-            {copy && <span>{copy}</span>}
-          </div>
-          <KV rows={left} />
-        </div>
-        <KV rows={pairs} />
-      </div>
-      <h2 className="nv-title">{title}</h2>
-    </header>
-  );
-}
 
 export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, cns = [], copy }) {
   const c = b.data.calc,
@@ -315,7 +260,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
       )}
       <p className="nv-note">{s.bill.declaration}</p>
       {L.some(l => l.huid) && <div className="nv-stamp">BIS Hallmark with HUID</div>}
-      <div className="box cols bottom">
+      <div className="box cols bottom three">
         <div>
           <span className="lbl">Bank details</span>
           <div className="bank">
@@ -366,7 +311,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
     <>
       <article className={`doc inv nv${dense}`}>
         {stamp}
-        <InvHeader
+        <DocHeader
           s={s}
           title={isInv ? 'Tax Invoice' : 'Quotation'}
           copy={isInv ? copy : validTill ? 'Valid till ' + validTill : ''}
@@ -388,7 +333,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
       {split && (
         <article className={`doc inv nv page2 cont${dense}`}>
           {stamp}
-          <InvHeader
+          <DocHeader
             s={s}
             title={isInv ? 'Tax Invoice' : 'Quotation'}
             copy={isInv ? copy : validTill ? 'Valid till ' + validTill : ''}
@@ -468,7 +413,7 @@ export function CreditNoteDoc({ b, cn, s }) {
   const gstPct = (Number(s.gst.rate_bp) || 300) / 100;
   return (
     <article className="doc inv nv page2">
-      <InvHeader
+      <DocHeader
         s={s}
         title="Credit Note"
         copy="Sales return"

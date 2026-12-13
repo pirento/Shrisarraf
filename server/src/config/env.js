@@ -18,7 +18,7 @@ export const env = {
   isProd: e.NODE_ENV === 'production',
   isTest: e.NODE_ENV === 'test' || !!e.VITEST,
   port: Number(e.PORT || 3000),
-  mongoUri: e.MONGODB_URI || 'mongodb://127.0.0.1:27017/glgs?replicaSet=rs0',
+  mongoUri: e.MONGODB_URI || 'mongodb://127.0.0.1:27017/ssj?replicaSet=rs0',
   jwtSecret: e.JWT_SECRET || 'dev-only-secret-change-me-dev-only-secret',
   accessTtl: e.ACCESS_TOKEN_TTL || '15m',
   refreshIdleMin: Number(e.REFRESH_IDLE_MINUTES || 30),

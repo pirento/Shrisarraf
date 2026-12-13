@@ -21,7 +21,7 @@ const srv = spawn('node', ['src/server.js'], {
     ...process.env,
     NODE_ENV: 'development',
     PORT: String(PORT),
-    MONGODB_URI: rs.getUri('glgs'),
+    MONGODB_URI: rs.getUri('ssj'),
     BACKUP_DIR: 'test-backups',
     // email on, to a closed port: the send fails in the background (logged), the screens still work
     SMTP_URL: 'smtp://127.0.0.1:1',

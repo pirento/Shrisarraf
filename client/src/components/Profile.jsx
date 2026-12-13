@@ -430,7 +430,7 @@ export default function Profile({ id, openJama = false, backTo }) {
           </div>
         )}
         {curTab === 'khata' && (
-          <div className="doc inv">
+          <div className="doc inv nv">
             <DocHeader
               s={S}
               title="Party Statement"

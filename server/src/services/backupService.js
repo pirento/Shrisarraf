@@ -1,5 +1,5 @@
-// Backup and restore of the whole database as one gzip file: backups/glgs-2026-12-05-093015.json.gz (IST time).
-//   {"app":"glgs","version":3,"db":"mongo","created_at":"..."}   first line
+// Backup and restore of the whole database as one gzip file: backups/ssj-2026-12-05-093015.json.gz (IST time).
+//   {"app":"ssj","version":3,"db":"mongo","created_at":"..."}   first line
 //   ["invoices", {...one document in Extended JSON...}]            then every document of every collection
 // Read with a snapshot session, so a bill saved while the backup runs is either fully in it or not at all.
 // The daily job makes one automatically; the owner can make / download one from the Backup page.
@@ -20,7 +20,7 @@ import { bad } from '../utils/http.js';
 
 const { EJSON } = mongoose.mongo.BSON;
 export const backupDir = () => path.resolve(env.backupDir);
-const NAME = /^glgs-\d{4}-\d{2}-\d{2}-\d{6}\.json\.gz$/; // only names we made are ever read or served
+const NAME = /^(glgs|ssj)-\d{4}-\d{2}-\d{2}-\d{6}\.json\.gz$/; // only names we made are ever read or served
 // Not shop data (logins, one-day keys, the backup log itself): never in the file, never replaced by a restore.
 const SKIP = new Set(['refreshsessions', 'idempotencykeys', 'backuplogs']);
 const collections = async () =>
@@ -35,7 +35,7 @@ export async function makeBackup({ user = null, kind = 'manual', prune = true } 
   let name, file;
   for (;;) {
     const now = new Date(Date.now() + 5.5 * 3600e3).toISOString();
-    name = `glgs-${now.slice(0, 10)}-${now.slice(11, 19).replaceAll(':', '')}.json.gz`;
+    name = `ssj-${now.slice(0, 10)}-${now.slice(11, 19).replaceAll(':', '')}.json.gz`;
     file = path.join(dir, name);
     if (!fs.existsSync(file)) break;
     await new Promise(r => setTimeout(r, 1000));
@@ -50,7 +50,7 @@ export async function makeBackup({ user = null, kind = 'manual', prune = true } 
   let rows = 0;
   const session = await mongoose.startSession({ snapshot: true });
   try {
-    await write(JSON.stringify({ app: 'glgs', version: 3, db: 'mongo', created_at: new Date().toISOString() }) + '\n');
+    await write(JSON.stringify({ app: 'ssj', version: 3, db: 'mongo', created_at: new Date().toISOString() }) + '\n');
     for (const c of await collections()) {
       counts[c] = 0;
       for await (const doc of mongoose.connection.db.collection(c).find({}, { session }).sort({ _id: 1 })) {
@@ -137,13 +137,13 @@ async function* backupRows(file, head = {}) {
     const x = JSON.parse(line);
     if (first) {
       first = false;
-      if (x.app !== 'glgs' || x.version !== 3) throw bad('Ye GLGS (MongoDB) ka backup file nahi hai');
+      if (!['ssj', 'glgs'].includes(x.app) || x.version !== 3) throw bad('Ye Shri Sanjay Jewellers (MongoDB) ka backup file nahi hai');
       head.created_at = x.created_at;
       continue;
     }
     yield [x[0], EJSON.deserialize(x[1], { relaxed: false })];
   }
-  if (first) throw bad('Ye GLGS ka backup file nahi hai');
+  if (first) throw bad('Ye Shri Sanjay Jewellers ka backup file nahi hai');
 }
 export async function readBackup(file) {
   const head = {},
