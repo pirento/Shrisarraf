@@ -1502,6 +1502,12 @@ body.has-overlay {
   flex: 1;
   min-height: 54px;
 }
+.inv .signspace img {
+  display: block;
+  max-width: 100%;
+  max-height: 58px;
+  margin: 2px auto 0;
+}
 /* last row on page 1 of a two-page bill */
 .inv table.items tr.cont td {
   text-align: center;
