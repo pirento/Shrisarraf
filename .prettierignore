@@ -1,0 +1,6 @@
+node_modules
+backups
+package-lock.json
+.env
+client/dist
+server/test-backups
