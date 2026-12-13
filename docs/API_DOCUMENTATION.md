@@ -5,7 +5,7 @@ Every reply is JSON:
 - success: `{ "success": true, "data": …, "meta"?: { total, … } }`
 - error: `{ "success": false, "error": { "message": "Hinglish text for the user", "request_id": "…", "code": "…", "details"?: … } }`
 
-Every answer carries an `X-Request-Id` header (a caller may send its own, 8–64 letters/digits/-/_). Server error logs carry the same `request_id`, so a problem the shop reports can be found.
+Every answer carries an `X-Request-Id` header (a caller may send its own, 8–64 letters/digits/-/\_). Server error logs carry the same `request_id`, so a problem the shop reports can be found.
 
 Units everywhere: **money = integer paise**, **weight = integer milligram**, **purity/percent = basis points** (1 % = 100), dates = India date `YYYY-MM-DD`.
 Inputs typed by people (amounts, weights) may be sent as text like `"1,250.50"` or `"10.250"`; the server converts them.

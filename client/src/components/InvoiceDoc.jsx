@@ -1,5 +1,5 @@
 // The printed invoice / quotation (+ assurance page and credit note). Also used for the unsaved preview.
-import DocHeader, { lines2list, SignBox } from './DocHeader.jsx';
+import { lines2list, SignBox } from './DocHeader.jsx';
 import { M, W, dmy, addDays, MODE_NAME } from '../utils/format.js';
 
 export const COPIES = ['Original for recipient', 'Duplicate', 'Office copy'];
@@ -9,6 +9,9 @@ const R = ({ k, v, cls = '' }) => (
     <td className="n">{v}</td>
   </tr>
 );
+const payName = p =>
+  (p.mode === 'advance' ? `Advance${p.number ? ' ' + p.number : ''}` : p.mode === 'khata' ? `Khate se${p.number ? ' ' + p.number : ''}` : MODE_NAME[p.mode]) +
+  (p.fixed_mg ? ` (${W(p.fixed_mg)} g fix ${p.purity})` : '');
 const Gst = ({ x, pct }) =>
   x.igst ? (
     <R k={`IGST ${pct}%`} v={M(x.igst)} />
@@ -18,6 +21,61 @@ const Gst = ({ x, pct }) =>
       <R k={`SGST ${pct / 2}%`} v={M(x.sgst)} />
     </>
   );
+
+// "Label : value" rows, as on the shop's reference bill.
+const KV = ({ rows }) => (
+  <table className="kv">
+    <tbody>
+      {rows
+        .filter(([k, v]) => k && v)
+        .map(([k, v]) => (
+          <tr key={k}>
+            <th>{k}</th>
+            <td>: {v}</td>
+          </tr>
+        ))}
+    </tbody>
+  </table>
+);
+
+// Letterhead for invoice / quotation / credit note: shop details + logo, then customer (left) and bill no / date (right),
+// then the title over the table.
+function InvHeader({ s, title, copy = '', left = [], pairs = [] }) {
+  const sh = s.shop;
+  return (
+    <header className="nv-head">
+      <div className="nv-top">
+        <div>
+          <h1>{sh.name}</h1>
+          {sh.tagline && <div className="nv-tag">{sh.tagline}</div>}
+          <KV
+            rows={[
+              ['State', sh.state_name],
+              ['State Code', sh.state_code],
+              ['GSTIN', sh.gstin],
+              ['PAN', sh.pan],
+              ['Address', sh.address],
+              ['Phone', sh.phone],
+              ['Email', sh.email],
+            ]}
+          />
+        </div>
+        <img src={sh.logo || '/logo.svg'} alt="" />
+      </div>
+      <div className="nv-tx">
+        <div>
+          <div className="nv-sec">
+            Customer Transactions
+            {copy && <span>{copy}</span>}
+          </div>
+          <KV rows={left} />
+        </div>
+        <KV rows={pairs} />
+      </div>
+      <h2 className="nv-title">{title}</h2>
+    </header>
+  );
+}
 
 export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, cns = [], copy }) {
   const c = b.data.calc,
@@ -51,6 +109,14 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
   ];
   const terms = lines2list(s.bill.terms),
     assurance = lines2list(s.bill.assurance);
+  const txns = [
+    [isInv ? 'Invoice Total' : 'Total', M(b.total)],
+    ...(b.old_value > 0 ? [['Less: Purana gold/chandi', '-' + M(b.old_value)]] : []),
+    ['Net Receivable', M(b.payable)],
+    ...(isInv && open ? [['Balance (udhaar)', M(open)]] : []),
+  ];
+  const modes = isInv ? payments.map(p => [payName(p) + (p.date !== b.date ? ' · ' + dmy(p.date) : ''), M(p.amount)]) : [];
+  const settle = Array.from({ length: Math.max(txns.length, modes.length) }, (_, i) => [...(txns[i] || ['', '']), ...(modes[i] || ['', ''])]);
   const oldSum = k => c.oldLines.reduce((x, o) => x + o[k], 0);
   const stamp =
     b.status === 'cancelled' ? (
@@ -191,57 +257,64 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
           </table>
         </div>
       )}
-      <div className="box cols sum">
-        <div className="amounts">
-          <div className="band">Invoice Summary</div>
-          <table>
-            <tbody>
-              <R k="Gross Amount" v={M(grossValue)} />
-              {hasDisc && <R k="Less: Discount" v={'− ' + M(sum('discount'))} />}
-              <R k="Taxable Amount" v={M(c.taxable)} />
-              <Gst x={b} pct={gstPct} />
-              {b.round_off !== 0 && <R k="Round off" v={(b.round_off > 0 ? '+ ' : '− ') + M(Math.abs(b.round_off))} />}
-              <R k="Invoice Total" v={'₹ ' + M(b.total)} cls="big" />
-            </tbody>
-          </table>
-        </div>
-        <div className="amounts">
-          <div className="band">Settlement Summary</div>
-          <table>
-            <tbody>
-              <R k="Invoice Total" v={M(b.total)} />
-              {b.old_value > 0 && <R k="Less: Purana gold / chandi" v={'− ' + M(b.old_value)} />}
-              <R k="Net Receivable" v={'₹ ' + M(b.payable)} cls="mid" />
-              {isInv &&
-                payments.map((p, i) => (
-                  <R
-                    key={i}
-                    k={`${p.mode === 'advance' ? `Advance${p.number ? ' ' + p.number : ''}` : p.mode === 'khata' ? `Khate se${p.number ? ' ' + p.number : ''}` : MODE_NAME[p.mode]}${
-                      p.fixed_mg ? ` (${W(p.fixed_mg)} g fix ${p.purity} @ ₹${M(p.rate)}/g)` : ''
-                    }${p.date !== b.date ? ' · ' + dmy(p.date) : ''}`}
-                    v={M(p.amount)}
-                  />
+      <div className="nv-sum keep">
+        <table className="nv-box">
+          <thead>
+            <tr>
+              <th colSpan={2}>Invoice Summary</th>
+            </tr>
+            <tr>
+              <th>Invoice Details</th>
+              <th className="n">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <R k="Gross Amount" v={M(grossValue)} />
+            {hasDisc && <R k="Less: Discount" v={M(sum('discount'))} />}
+            <R k="Taxable Amount" v={M(c.taxable)} />
+            <Gst x={b} pct={gstPct} />
+            {b.round_off !== 0 && <R k="Round off" v={(b.round_off > 0 ? '' : '-') + M(Math.abs(b.round_off))} />}
+            <R k={isInv ? 'Invoice Total' : 'Total'} v={M(b.total)} cls="mid" />
+          </tbody>
+        </table>
+        <table className="nv-box">
+          <thead>
+            <tr>
+              <th colSpan={4}>Settlement Summary</th>
+            </tr>
+            <tr>
+              <th>Transactions</th>
+              <th className="n">Amount</th>
+              <th>Mode of Receipt</th>
+              <th className="n">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {settle.map((r, i) => (
+              <tr key={i} className={r[0] === 'Net Receivable' ? 'mid' : ''}>
+                {r.map((x, j) => (
+                  <td key={j} className={j % 2 ? 'n' : ''}>
+                    {x}
+                  </td>
                 ))}
-              {isInv && <R k="Balance" v={'₹ ' + M(open)} cls="mid" />}
-            </tbody>
-          </table>
-        </div>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <div className="box cols words-row">
         <div>
-          <span className="lbl">Amount in words</span>
-          <p className="words">{words}</p>
-          {b.data.input?.note && (
-            <>
-              <span className="lbl">Note</span>
-              <div>{b.data.input.note}</div>
-            </>
-          )}
+          <b>Amount in words:</b> {words}
         </div>
-        <div className="grand">
-          Total: <b>₹ {M(b.payable)}</b>
-        </div>
+        <div className="grand">Total : {M(b.payable)}</div>
       </div>
+      {b.data.input?.note && (
+        <p className="nv-note">
+          <b>Note:</b> {b.data.input.note}
+        </p>
+      )}
+      <p className="nv-note">{s.bill.declaration}</p>
+      {L.some(l => l.huid) && <div className="nv-stamp">BIS Hallmark with HUID</div>}
       <div className="box cols bottom">
         <div>
           <span className="lbl">Bank details</span>
@@ -277,77 +350,52 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
             </div>
           </div>
         </div>
-        <div>
-          <span className="lbl">Terms and conditions</span>
-          <ol className="terms">
-            {terms.map(t => (
-              <li key={t}>{t}</li>
-            ))}
-          </ol>
+        <div className="signbox">
+          <div className="signspace" />
+          <b>Customer Signature</b>
         </div>
         <SignBox s={s} />
       </div>
-      {assurance.length > 0 && (
-        <p className="assure">
-          <b>Hamara Bharosa:</b> {assurance.join(' · ')}
-        </p>
-      )}
-      <p className="decl">{s.bill.declaration}</p>
+      <div className="nv-foot">
+        Thank you for shopping with us{s.shop.website ? ' · ' + s.shop.website : ''}
+        {s.shop.phone ? ' · ' + s.shop.phone : ''}
+      </div>
     </>
   );
   return (
     <>
-      <article className={`doc inv${dense}`}>
+      <article className={`doc inv nv${dense}`}>
         {stamp}
-        <DocHeader
+        <InvHeader
           s={s}
           title={isInv ? 'Tax Invoice' : 'Quotation'}
           copy={isInv ? copy : validTill ? 'Valid till ' + validTill : ''}
-          pairs={[
-            [isInv ? 'Invoice No.' : 'Quotation No.', b.number],
-            ['Date', dmy(b.date)],
-            ['Place of supply', `${b.state_code || s.shop.state_code}${b.igst ? ' (other state)' : ''}`],
-            ['Sales person', b.staff],
-            ['Rate today', rates],
-            ...(split ? [['Page', '1 / 2']] : []),
+          left={[
+            ['Customer Name', b.customer_name || 'Cash customer'],
+            ['Address', b.address],
+            ['Mobile', b.mobile],
+            ['GSTIN', b.gstin],
+            ['PAN', b.pan],
+            ['Place of Supply', `${b.state_code || s.shop.state_code}${b.igst ? ' (other state)' : ' - ' + s.shop.state_name}`],
+            ['Rate/gram', rates],
+            ['S.Exe', b.staff],
           ]}
+          pairs={[[isInv ? 'Bill No.' : 'Quotation No.', b.number], ['Bill Date', dmy(b.date)], ...(split ? [['Page', '1 / 2']] : [])]}
         />
-        <div className="box cols bill-to">
-          <div>
-            <span className="lbl">Customer Details</span>
-            <div className="cust">{b.customer_name || 'Cash customer'}</div>
-            <div>{[b.mobile && 'Mobile: ' + b.mobile, b.address].filter(Boolean).join(' · ')}</div>
-          </div>
-          <div>
-            {b.gstin && (
-              <>
-                GSTIN: <b>{b.gstin}</b>
-                <br />
-              </>
-            )}
-            {b.pan && (
-              <>
-                PAN: {b.pan}
-                <br />
-              </>
-            )}
-            State code: {b.state_code || s.shop.state_code}
-          </div>
-        </div>
         {items(L.slice(0, cut).map(row), cut === L.length)}
         {!split && tail}
       </article>
       {split && (
-        <article className={`doc inv page2 cont${dense}`}>
+        <article className={`doc inv nv page2 cont${dense}`}>
           {stamp}
-          <DocHeader
+          <InvHeader
             s={s}
             title={isInv ? 'Tax Invoice' : 'Quotation'}
             copy={isInv ? copy : validTill ? 'Valid till ' + validTill : ''}
+            left={[['Customer Name', b.customer_name || 'Cash customer']]}
             pairs={[
-              [isInv ? 'Invoice No.' : 'Quotation No.', b.number],
-              ['Date', dmy(b.date)],
-              ['Grahak', b.customer_name || 'Cash customer'],
+              [isInv ? 'Bill No.' : 'Quotation No.', b.number],
+              ['Bill Date', dmy(b.date)],
               ['Page', '2 / 2'],
             ]}
           />
@@ -359,6 +407,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
           {tail}
         </article>
       )}
+      {isInv && (terms.length > 0 || assurance.length > 0) && <AssurancePage s={s} b={b} terms={terms} assurance={assurance} />}
       {cns.map(cn => (
         <CreditNoteDoc key={cn._id} b={b} cn={cn} s={s} />
       ))}
@@ -366,37 +415,76 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
   );
 }
 
+// Back page of the bill: terms, the shop's assurances, and the customer's trust certificate to tick and sign.
+function AssurancePage({ s, b, terms, assurance }) {
+  return (
+    <article className="doc inv nv page2 nv-assure">
+      <div className="nv-brandline">
+        <img src={s.shop.logo || '/logo.svg'} alt="" />
+        <b>{s.shop.name}</b>
+        <span>Bill No. {b.number}</span>
+      </div>
+      {terms.length > 0 && (
+        <>
+          <h3>Terms &amp; Conditions</h3>
+          <ul>
+            {terms.map(t => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {assurance.length > 0 && (
+        <>
+          <h2>{assurance.length} Level Assurance Certificate</h2>
+          {assurance.map((a, i) => (
+            <p key={a}>
+              <b>Assurance {i + 1}</b>
+              <br />
+              {a}
+            </p>
+          ))}
+          <div className="nv-trust">
+            <h3>Customer Trust Certificate</h3>
+            {assurance.map((a, i) => (
+              <div key={a}>
+                ☐ <b>Assurance {i + 1}:</b> {a}
+              </div>
+            ))}
+            <p>I hereby certify and confirm that I was explained the {assurance.length} level jewellery assurance.</p>
+            <div className="nv-signrow">
+              <span>Date: ____ / ____ / ________</span>
+              <span>Name &amp; Signature</span>
+            </div>
+          </div>
+        </>
+      )}
+      <div className="nv-foot">{[s.shop.name, s.shop.phone, s.shop.email, s.shop.website].filter(Boolean).join(' · ')}</div>
+    </article>
+  );
+}
+
 export function CreditNoteDoc({ b, cn, s }) {
   const gstPct = (Number(s.gst.rate_bp) || 300) / 100;
   return (
-    <article className="doc inv page2">
-      <DocHeader
+    <article className="doc inv nv page2">
+      <InvHeader
         s={s}
         title="Credit Note"
         copy="Sales return"
+        left={[
+          ['Customer Name', b.customer_name || 'Cash customer'],
+          ['Mobile', b.mobile],
+          ['GSTIN', b.gstin],
+          ['Kaaran', cn.reason],
+        ]}
         pairs={[
           ['Credit note No.', cn.number],
           ['Date', dmy(cn.date)],
-          ['Original invoice', b.number],
-          ['Invoice date', dmy(b.date)],
+          ['Original Bill No.', b.number],
+          ['Bill Date', dmy(b.date)],
         ]}
       />
-      <div className="box cols bill-to">
-        <div>
-          <span className="lbl">Customer</span>
-          <div className="cust">{b.customer_name || 'Cash customer'}</div>
-          <div>{b.mobile}</div>
-        </div>
-        <div>
-          {b.gstin && (
-            <>
-              GSTIN: <b>{b.gstin}</b>
-              <br />
-            </>
-          )}
-          Kaaran: {cn.reason}
-        </div>
-      </div>
       <div className="box cols sum">
         <div>
           <span className="lbl">Wapas</span>
