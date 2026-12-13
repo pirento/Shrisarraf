@@ -2,6 +2,7 @@
 // karigar, import, reports, dashboard, search, audit, idempotency, maintenance, backup + restore.
 import { describe, test, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { freshDb, seedUsers, data } from './helpers.js';
 import { clearSettingsCache } from '../src/services/settingsService.js';
 import { makeBackup, restoreBackup, backupPath } from '../src/services/backupService.js';
@@ -458,6 +459,13 @@ describe('reports, dashboard, search, audit, safety', () => {
     const dl = await owner('get', `/backups/${b.name}`);
     expect(dl.status).toBe(200);
     expect((await owner('get', '/backups/..%2F..%2Fetc%2Fpasswd')).status).toBe(404);
+    // a backup made before the rename (glgs-*.json.gz, "app":"glgs") still restores
+    expect(b.name).toMatch(/^ssj-/);
+    const oldName = b.name.replace(/^ssj-/, 'glgs-');
+    fs.writeFileSync(file.replace(b.name, oldName), zlib.gzipSync(zlib.gunzipSync(fs.readFileSync(file)).toString().replace('"app":"ssj"', '"app":"glgs"')));
+    await Invoice.deleteMany({});
+    await restoreBackup(backupPath(oldName));
+    expect(await Invoice.countDocuments()).toBe(before);
     fs.rmSync('test-backups', { recursive: true, force: true });
   });
 });
