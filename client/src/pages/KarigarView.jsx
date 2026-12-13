@@ -137,7 +137,7 @@ export default function KarigarView() {
           <button className="btn primary">Entry save karo</button>
         </form>
       )}
-      <article className="doc inv nv">
+      <article className="doc inv">
         <DocHeader
           s={s}
           title="Karigar Statement"

@@ -145,7 +145,7 @@ export function UdhaarDoc({ p, items, net, s, thermal }) {
       </article>
     );
   return (
-    <div className="doc inv nv">
+    <div className="doc inv">
       <DocHeader
         s={s}
         title="Udhaar Baaki"

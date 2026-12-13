@@ -1,4 +1,4 @@
-/* Shri Sarraf app styles. Colours are CSS variables in :root (dark mode below it).
+/* Shri Sanjay Jewellers app styles. Colours are CSS variables in :root (dark mode below it).
    Sections: base, buttons/tags, app shell + menu, cards/KPIs, forms, bill entry, invoice document,
    phone/tablet (@media), print (@media print). */
 :root {
@@ -1119,6 +1119,14 @@ table.lines select {
   .inv .cols {
     grid-template-columns: 1fr !important;
   }
+  body .inv .tx-title {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2px;
+  }
+  body .inv .tx-title > span:first-child {
+    display: none;
+  }
   .inv .box {
     overflow-x: auto;
   }
@@ -1281,200 +1289,6 @@ body.has-overlay {
   overflow: hidden;
 }
 
-/* ---------- Invoice layout like the shop's reference bill (.inv.nv): label : value rows, two summaries, back page ---------- */
-.inv.nv {
-  --b: #8a6a5c;
-  color: #1f0010;
-}
-.inv.nv .kv {
-  width: auto;
-  align-self: start;
-  font-size: 11.5px;
-}
-.inv.nv .kv th,
-.inv.nv .kv td {
-  border: 0;
-  padding: 1px 6px 1px 0;
-  background: none;
-  text-align: left;
-  vertical-align: top;
-  font-weight: 400;
-}
-.inv.nv .kv th {
-  white-space: nowrap;
-  font-weight: 600;
-}
-.inv.nv .nv-top {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: start;
-  padding-bottom: 6px;
-  border-bottom: 2px solid #a8612a;
-}
-.inv.nv .nv-top h1 {
-  font: 700 22px var(--head);
-  color: #3a0020;
-  margin: 0;
-  letter-spacing: 0.03em;
-}
-.inv.nv .nv-tag {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #a8612a;
-  margin: 2px 0 6px;
-}
-.inv.nv .nv-top img {
-  width: 78px;
-  height: 78px;
-  border-radius: 10px;
-}
-.inv.nv .nv-tx {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  padding: 8px 0;
-}
-.inv.nv .nv-sec {
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-}
-.inv.nv .nv-sec span {
-  display: block;
-  font-size: 10.5px;
-}
-.inv.nv .nv-title {
-  text-align: center;
-  font: 700 13px var(--font);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin: 2px 0 4px;
-}
-.inv.nv table.items th {
-  background: #f8ead8;
-  color: #1f0010;
-}
-.inv.nv .nv-sum {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 10px;
-  margin-top: 10px;
-  align-items: start;
-}
-.inv.nv .nv-box {
-  border: 1px solid var(--b);
-  font-size: 11.5px;
-}
-.inv.nv .nv-box th,
-.inv.nv .nv-box td {
-  border: 1px solid #d9c2b0;
-  padding: 3px 7px;
-}
-.inv.nv .nv-box thead tr:first-child th {
-  text-align: center;
-  background: #f8ead8;
-}
-.inv.nv .nv-box tr.mid td {
-  font-weight: 700;
-}
-.inv.nv .words-row {
-  margin-top: 10px;
-  border-top: 1px solid var(--b);
-}
-.inv.nv .grand {
-  font: 700 14px var(--head);
-  white-space: nowrap;
-}
-.inv.nv .nv-note {
-  font-size: 10.5px;
-  margin: 6px 0 0;
-}
-.inv.nv .nv-stamp {
-  display: inline-block;
-  margin: 8px 0 0;
-  padding: 3px 10px;
-  border: 2px solid #3a0020;
-  color: #3a0020;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transform: rotate(-2deg);
-}
-.inv.nv .bottom {
-  margin-top: 10px;
-  border-top: 1px solid var(--b);
-}
-.inv.nv .bottom.three {
-  grid-template-columns: 1.3fr 1fr 1fr;
-}
-.inv.nv .bottom .signbox {
-  justify-content: flex-end;
-}
-.inv.nv .nv-foot {
-  margin-top: 8px;
-  padding-top: 5px;
-  border-top: 2px solid #a8612a;
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: #3a0020;
-}
-/* back page: terms + assurances + customer trust certificate */
-.nv-assure {
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-.nv-assure .nv-brandline {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  border-bottom: 2px solid #a8612a;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
-}
-.nv-assure .nv-brandline img {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-}
-.nv-assure .nv-brandline span {
-  margin-left: auto;
-}
-.nv-assure h2 {
-  font: 700 18px var(--head);
-  color: #3a0020;
-  margin: 12px 0 6px;
-}
-.nv-assure h3 {
-  font: 700 13px var(--font);
-  margin: 6px 0;
-}
-.nv-assure ul {
-  margin: 0;
-  padding-left: 18px;
-}
-.nv-assure .nv-trust {
-  border: 1px solid var(--b);
-  padding: 10px 14px;
-  margin-top: 12px;
-}
-.nv-assure .nv-trust h3 {
-  display: inline-block;
-  background: #3a0020;
-  color: #fff;
-  padding: 2px 12px;
-}
-.nv-assure .nv-trust > div {
-  margin: 3px 0;
-}
-.nv-assure .nv-signrow {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 26px;
-}
-
 /* ---------- Print (bill, statement, report) ---------- */
 /* Invoice: one boxed frame like the shop's old bills. Colour on screen, plain black & white in print. */
 .inv {
@@ -1484,6 +1298,25 @@ body.has-overlay {
   font-size: 12px;
   color: #3a0020;
   max-width: 900px;
+}
+.inv .tx-title {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  margin-bottom: 6px;
+}
+.inv .tx-title h2 {
+  font: 700 19px var(--head);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.inv .copy {
+  justify-self: end;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7a5a62;
 }
 .inv .box {
   border: 1px solid var(--b);
@@ -1500,6 +1333,60 @@ body.has-overlay {
 }
 .inv .cols > * + * {
   border-left: 1px solid var(--b);
+}
+.inv .head {
+  grid-template-columns: 1.55fr 1fr;
+}
+.inv .head > .meta {
+  padding: 0;
+}
+.inv .shop {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  line-height: 1.45;
+}
+.inv .shop img {
+  width: 70px;
+  height: 70px;
+  flex: none;
+}
+.inv .shop h1 {
+  font: 700 21px var(--head);
+  margin: 0 0 3px;
+  color: #3a0020;
+  letter-spacing: 0.01em;
+}
+.inv .meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: stretch;
+}
+.inv .meta > div {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--b);
+}
+.inv .meta > div:nth-child(odd) {
+  border-right: 1px solid var(--b);
+}
+.inv .meta > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.inv .meta.odd > div:nth-last-child(2) {
+  border-bottom: 1px solid var(--b);
+}
+.inv .meta > div.wide {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-bottom: 0;
+}
+.inv .meta span {
+  display: block;
+  font-size: 10.5px;
+  color: #7a5a62;
+}
+.inv .meta b {
+  font-weight: 700;
 }
 .inv .bill-to {
   grid-template-columns: 1.55fr 1fr;
@@ -1558,18 +1445,7 @@ body.has-overlay {
   border-top: 1px solid #ead8c6;
 }
 .inv .sum {
-  grid-template-columns: 1fr 1fr;
-}
-.inv .sum > .amounts .band {
-  text-align: center;
-}
-.inv .words-row {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-}
-.inv .grand {
-  font: 700 15px var(--head);
-  white-space: nowrap;
+  grid-template-columns: 1.3fr 1fr;
 }
 .inv .sum > .amounts {
   padding: 0;
@@ -1854,13 +1730,6 @@ body.has-overlay {
   }
   body:not(.colour) .inv img {
     filter: grayscale(1) contrast(1.2);
-  }
-  body:not(.colour) :is(.inv.nv .nv-top h1, .inv.nv .nv-tag, .nv-assure h2, .inv.nv .nv-stamp, .inv.nv .nv-foot) {
-    color: #000 !important;
-  }
-  body:not(.colour) :is(.inv.nv .nv-box th, .nv-assure .nv-trust h3) {
-    background: none !important;
-    color: #000 !important;
   }
   body:not(.colour) :is(.inv h1, .inv h2, .inv .cust, .inv .lbl, .inv .meta span, .inv .copy, .inv .unit, .inv .decl, .sub) {
     color: #000 !important;

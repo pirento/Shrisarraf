@@ -117,7 +117,7 @@ export default function GirviView() {
           </form>
         </div>
       )}
-      <article className="doc inv nv">
+      <article className="doc inv">
         <DocHeader
           s={s}
           title="Girvi Statement"

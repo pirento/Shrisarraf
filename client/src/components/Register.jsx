@@ -24,7 +24,7 @@ export function RegisterDoc({ s, title, filter, rows, cols, pairs = [], byGaon, 
   );
   let sn = 0;
   return (
-    <div className={`doc inv nv reg print-only ${wide ? 'wide' : ''}`}>
+    <div className={`doc inv reg print-only ${wide ? 'wide' : ''}`}>
       <DocHeader s={s} title={title} pairs={[['Date', dmy(today())], ['Kul line', rows.length], ...pairs]} />
       {filter && <div className="box reg-filter">{filter}</div>}
       <table className="xl regt">

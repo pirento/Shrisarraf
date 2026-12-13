@@ -76,7 +76,7 @@ export default function PurchaseView() {
           <span className="err">{perr}</span>
         </form>
       )}
-      <article className="doc inv nv">
+      <article className="doc inv">
         {cancelled && <div className="stamp">CANCELLED</div>}
         <DocHeader
           s={s}
