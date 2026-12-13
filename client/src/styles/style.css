@@ -1473,7 +1473,7 @@ body.has-overlay {
 }
 /* terms get the widest column so the list stays short */
 .inv .bottom {
-  grid-template-columns: 1fr 1.7fr 0.75fr;
+  grid-template-columns: 1fr 1.5fr 1.1fr;
 }
 .inv .bottom.two {
   grid-template-columns: 1fr 1fr;
@@ -1507,21 +1507,28 @@ body.has-overlay {
   max-width: 100%;
   max-height: 58px;
   margin: 2px auto 0;
-  position: relative;
 }
-/* round shop stamp, tilted like a rubber stamp, behind the signature */
-.inv .signspace {
-  position: relative;
+/* stamp on the left, signature on the right, side by side and not overlapping */
+.inv .signspace:has(.stamp-img) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
 }
 .inv .signspace img.stamp-img {
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 96px;
-  height: 96px;
+  flex: none;
+  width: 80px;
+  height: 80px;
   max-height: none;
   margin: 0;
-  transform: rotate(-14deg);
+  transform: rotate(-10deg);
+}
+.inv .signspace:has(.stamp-img) img:not(.stamp-img) {
+  flex: 1;
+  min-width: 0;
+  object-fit: contain;
+  margin: 0;
 }
 /* last row on page 1 of a two-page bill */
 .inv table.items tr.cont td {
