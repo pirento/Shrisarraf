@@ -1,4 +1,4 @@
-# GLGS MongoDB schema
+# Shri Sanjay Jewellers MongoDB schema
 
 MongoDB **replica set** (Atlas has one) — every save that touches more than one collection runs in a transaction.
 Models: `server/src/models/*.js`. All documents have `created_at` / `updated_at`. Field names are snake_case.

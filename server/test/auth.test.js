@@ -11,7 +11,7 @@ beforeAll(async () => {
   app = await freshDb('auth');
 });
 
-const cookieOf = r => r.headers['set-cookie']?.find(c => c.startsWith('glgs_rt='))?.split(';')[0];
+const cookieOf = r => r.headers['set-cookie']?.find(c => c.startsWith('ssj_rt='))?.split(';')[0];
 
 describe('first setup, login, 2FA, refresh rotation, lockout, users', () => {
   test('status says setup is needed, then owner setup works once', async () => {

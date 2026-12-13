@@ -1,4 +1,4 @@
-# GLGS — MERN rebuild progress
+# Shri Sanjay Jewellers — MERN rebuild progress
 
 Statuses: NOT_STARTED · IN_PROGRESS · BLOCKED · REVIEW · DONE
 
@@ -122,7 +122,7 @@ Done:
 
 - Live site: `https://pirento-blank.online` (was the temporary `full-lightcoral-opossum-36.hostingersite.com`; Node 22, build script `build`, entry `server/src/server.js`, auto-deploy on push to `main`). The other site on the account belongs to another project; leave it alone.
 - Hostinger's loader `require()`s the entry file, so `server/src/server.js` must have no top-level `await` (it failed with `ERR_REQUIRE_ASYNC_MODULE`). Startup now runs in `connectDb().then(...)`.
-- The app reads only `MONGODB_URI` (user and password inside it, database `/glgs`); separate `MONGODB_USERNAME` / `MONGODB_PASSWORD` are not used. Production also needs `JWT_SECRET` (32+ chars) and `SETUP_KEY`.
+- The app reads only `MONGODB_URI` (user and password inside it, database `/ssj`); separate `MONGODB_USERNAME` / `MONGODB_PASSWORD` are not used. Production also needs `JWT_SECRET` (32+ chars) and `SETUP_KEY`.
 
 ## Open questions for the owner
 

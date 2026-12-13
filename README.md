@@ -1,4 +1,4 @@
-# GLGS JEWELLERS LLP — Jewellery billing aur hisaab
+# SHRI SANJAY JEWELLERS — Jewellery billing aur hisaab
 
 Dukaan ka apna software: gold aur chandi ka GST bill aur quotation, purana gold (exchange aur kharid voucher), ek bill mein cash + UPI + udhaar,
 advance aur rate fix, bill par UPI QR, udhaar khata (yaad dilana, vaada, register print), girvi (byaaj, jama, chhudana, register print),

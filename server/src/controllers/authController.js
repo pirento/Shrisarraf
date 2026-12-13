@@ -5,7 +5,7 @@ import { ok } from '../utils/http.js';
 import { getSettings } from '../services/settingsService.js';
 import { mailOn } from '../utils/mail.js';
 
-const COOKIE = 'glgs_rt';
+const COOKIE = 'ssj_rt';
 const cookieOpts = { httpOnly: true, sameSite: 'strict', secure: env.isProd, path: '/api/v1/auth', maxAge: env.refreshMaxHours * 3600e3 };
 const meta = req => ({ ip: req.ip, agent: req.get('user-agent') });
 // Refresh token only in the httpOnly cookie; the page gets the short access token and the user.

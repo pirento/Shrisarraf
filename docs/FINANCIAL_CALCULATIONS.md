@@ -1,4 +1,4 @@
-# How GLGS calculates money
+# How Shri Sanjay Jewellers calculates money
 
 All maths is in `server/src/utils/calc.js` (the React client uses the same file for the live preview; the server always recalculates before saving).
 No floating point touches money: **paise**, **milligram** and **basis points** are integers, and divisions use BigInt rounded **half up**.

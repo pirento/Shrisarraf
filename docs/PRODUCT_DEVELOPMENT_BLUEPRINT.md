@@ -1,4 +1,4 @@
-# GLGS Product Development Blueprint (v1.0, 09-12-2026): where the app stands
+# Shri Sanjay Jewellers Product Development Blueprint (v1.0, 09-12-2026): where the app stands
 
 The blueprint PDF is the functional baseline. This file maps each part of it to the built app, and records where the
 owner chose differently. **Owner decisions win over the blueprint.** Do not "fix" a deviation listed here back to the blueprint.

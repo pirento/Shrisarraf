@@ -1,8 +1,8 @@
 {
-  "name": "glgs-llp",
+  "name": "shri-sanjay-jewellers",
   "version": "2.0.0",
   "private": true,
-  "description": "GLGS Jewellers billing: React client (client/) + Express / MongoDB API (server/)",
+  "description": "Shri Sanjay Jewellers billing: React client (client/) + Express / MongoDB API (server/)",
   "type": "module",
   "engines": {
     "node": ">=20.12"
@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pirento/Glgs-llp.git"
+    "url": "git+https://github.com/pirento/Shrisarraf.git"
   },
   "devDependencies": {
     "prettier": "^3.10.2"

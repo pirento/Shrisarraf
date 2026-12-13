@@ -64,7 +64,7 @@ export default function Login() {
           <span className="lockup">
             <img src="/logo.svg" alt="" />
             <span>
-              <b>GLGS Jewellers</b>
+              <b>Shri Sarraf</b>
               <small>Gold &amp; Silver · Billing</small>
             </span>
           </span>
@@ -231,7 +231,7 @@ export default function Login() {
           </small>
         </div>
       </section>
-      <footer>© GLGS JEWELLERS LLP · glgs.jewellers.llp@gmail.com</footer>
+      <footer>© SHRI SANJAY JEWELLERS · ssj.bst@gmail.com</footer>
     </div>
   );
 }

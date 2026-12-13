@@ -1,17 +1,17 @@
-/* GLGS app styles. Colours are CSS variables in :root (dark mode below it).
+/* Shri Sanjay Jewellers app styles. Colours are CSS variables in :root (dark mode below it).
    Sections: base, buttons/tags, app shell + menu, cards/KPIs, forms, bill entry, invoice document,
    phone/tablet (@media), print (@media print). */
 :root {
-  --paper: #fbf4ee;
-  --stone: #f4dcc9;
-  --ink: #12394a;
-  --muted: #5c6b70;
-  --rule: #e9cfbe;
-  --accent: #c2462b;
-  --highlight: #f2c12e;
-  --pink: #e8b4a8;
-  --plum: #5b3a5e;
-  --inverse: #12394a;
+  --paper: #fbf6f0;
+  --stone: #f3e3cf;
+  --ink: #3a0020;
+  --muted: #7a5a62;
+  --rule: #e8d3bd;
+  --accent: #a8612a;
+  --highlight: #f9b96b;
+  --pink: #e9c6a4;
+  --plum: #5a0f33;
+  --inverse: #3a0020;
   --card: #fff;
   --ok: #1d6b52;
   --r: 20px;
@@ -21,35 +21,35 @@
 }
 /* Dark colours: the menu's "Rang" button sets html[data-theme]; without it the phone / computer setting decides. */
 :root[data-theme='dark'] {
-  --paper: #0e2a33;
-  --stone: #15363f;
-  --ink: #f6e9df;
-  --muted: #a9b8bc;
-  --rule: #24474f;
-  --accent: #e8735a;
-  --inverse: #0a2129;
-  --card: #12323b;
+  --paper: #22000f;
+  --stone: #3a0020;
+  --ink: #fbe7cf;
+  --muted: #c9a89a;
+  --rule: #5a1f38;
+  --accent: #f0a85e;
+  --inverse: #1a000b;
+  --card: #30001a;
   --ok: #7fd1b3;
   color-scheme: dark;
 }
 :root[data-theme='dark'] .btn.primary {
-  color: #0e2a33 !important;
+  color: #22000f !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0e2a33;
-    --stone: #15363f;
-    --ink: #f6e9df;
-    --muted: #a9b8bc;
-    --rule: #24474f;
-    --accent: #e8735a;
-    --inverse: #0a2129;
-    --card: #12323b;
+    --paper: #22000f;
+    --stone: #3a0020;
+    --ink: #fbe7cf;
+    --muted: #c9a89a;
+    --rule: #5a1f38;
+    --accent: #f0a85e;
+    --inverse: #1a000b;
+    --card: #30001a;
     --ok: #7fd1b3;
     color-scheme: dark;
   }
   :root:not([data-theme='light']) .btn.primary {
-    color: #0e2a33 !important;
+    color: #22000f !important;
   }
 }
 * {
@@ -166,7 +166,7 @@ a:focus-visible {
 }
 .tag.gold {
   background: var(--highlight);
-  color: #12394a;
+  color: #3a0020;
   border-color: transparent;
 }
 .tag.silver {
@@ -241,7 +241,7 @@ a:focus-visible {
   color: #fff;
 }
 .side .lockup small {
-  color: #f2d58a;
+  color: #f9b96b;
   opacity: 1;
 }
 .side .lockup img {
@@ -250,8 +250,8 @@ a:focus-visible {
 }
 .side-btn {
   background: transparent;
-  color: #f6e9df;
-  border-color: #8fa7ad;
+  color: #fbe7cf;
+  border-color: #c9a89a;
 }
 .muted {
   color: var(--muted);
@@ -268,7 +268,7 @@ a:focus-visible {
   background: var(--highlight);
   display: grid;
   place-items: center;
-  color: #12394a;
+  color: #3a0020;
   font-size: 15px;
 }
 .hero {
@@ -507,7 +507,7 @@ a:focus-visible {
 }
 .side {
   background: var(--inverse);
-  color: #f6e9df;
+  color: #fbe7cf;
   padding: 18px 12px;
   position: sticky;
   top: 0;
@@ -515,7 +515,7 @@ a:focus-visible {
   overflow: auto;
 }
 .side .brand {
-  color: #f6e9df;
+  color: #fbe7cf;
   margin: 4px 8px 16px;
   font-size: 18px;
 }
@@ -531,7 +531,7 @@ a:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #f2d58a;
+  color: #f9b96b;
   margin: 6px 10px 4px;
   opacity: 0.85;
 }
@@ -545,7 +545,7 @@ a:focus-visible {
   border-radius: 10px;
   text-decoration: none;
   font-size: 14px;
-  color: #d9e3e5;
+  color: #f3dcc2;
 }
 .side a.nav .ico {
   width: 18px;
@@ -579,7 +579,7 @@ a:focus-visible {
 }
 .side a.nav.cta {
   background: var(--highlight);
-  color: #12394a;
+  color: #3a0020;
   font-weight: 700;
   margin-bottom: 2px;
 }
@@ -598,7 +598,7 @@ a:focus-visible {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--highlight);
-  color: #12394a;
+  color: #3a0020;
   font: 700 11.5px var(--font);
   display: inline-grid;
   place-items: center;
@@ -610,7 +610,7 @@ a:focus-visible {
 .side .who {
   margin: 18px 8px 0;
   font-size: 13px;
-  color: #b8c8cb;
+  color: #d9b99c;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 12px;
 }
@@ -688,16 +688,16 @@ main {
 }
 .kpi.dark {
   background: var(--inverse);
-  color: #f6e9df;
+  color: #fbe7cf;
   border: 0;
 }
 .kpi.dark span,
 .kpi.dark small {
-  color: #b8c8cb;
+  color: #d9b99c;
 }
 .banner {
   background: var(--highlight);
-  color: #12394a;
+  color: #3a0020;
   border-radius: 14px;
   padding: 10px 16px;
   margin-bottom: 16px;
@@ -869,7 +869,7 @@ tr.total td {
 .bubble.ai {
   align-self: flex-start;
   background: var(--stone);
-  color: #12394a;
+  color: #3a0020;
 }
 /* bill entry rows: one card per gehna on every screen, so no column hides off the side */
 table.lines thead {
@@ -1473,7 +1473,7 @@ body.has-overlay {
 }
 /* terms get the widest column so the list stays short */
 .inv .bottom {
-  grid-template-columns: 1fr 1.7fr 0.75fr;
+  grid-template-columns: 1fr 1.5fr 1.1fr;
 }
 .inv .bottom.two {
   grid-template-columns: 1fr 1fr;
@@ -1501,6 +1501,34 @@ body.has-overlay {
 .inv .signspace {
   flex: 1;
   min-height: 54px;
+}
+.inv .signspace img {
+  display: block;
+  max-width: 100%;
+  max-height: 58px;
+  margin: 2px auto 0;
+}
+/* stamp on the left, signature on the right, side by side and not overlapping */
+.inv .signspace:has(.stamp-img) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+.inv .signspace img.stamp-img {
+  flex: none;
+  width: 100px;
+  height: 100px;
+  max-height: none;
+  margin: 0;
+  transform: rotate(-10deg);
+}
+.inv .signspace:has(.stamp-img) img:not(.stamp-img) {
+  flex: 1;
+  min-width: 0;
+  object-fit: contain;
+  margin: 0;
 }
 /* last row on page 1 of a two-page bill */
 .inv table.items tr.cont td {
@@ -2499,7 +2527,7 @@ table.lines .fixchk input,
   background: var(--highlight);
 }
 .dot.silver {
-  background: #9aa7ab;
+  background: #c9a89a;
 }
 /* 7 days: small columns, today in the accent colour */
 .wk {

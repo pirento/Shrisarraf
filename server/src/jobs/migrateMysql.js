@@ -1,5 +1,5 @@
 // Move the old MySQL data into MongoDB (once, at cutover). Old app stays untouched; MongoDB must be empty.
-//   MYSQL_URL=mysql://user:pass@host:3306/glgs MYSQL_TZ=+05:30 npm run migrate-mysql
+//   MYSQL_URL=mysql://user:pass@host:3306/olddb MYSQL_TZ=+05:30 npm run migrate-mysql
 // MYSQL_TZ: time zone the old server wrote DATETIME columns in (default +05:30, India). Prints MySQL vs MongoDB totals.
 import { connectDb, disconnectDb } from '../config/db.js';
 import { migrateFromMysql } from '../services/mysqlMigration.js';
