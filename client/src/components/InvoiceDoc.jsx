@@ -32,18 +32,22 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
   const gstPct = (Number(s.gst.rate_bp) || 300) / 100;
   const rates = [...new Map(L.map(l => [l.metal_type + l.purity, `${l.purity} ₹${M(l.rate)}/g`])).values()].join(', ');
   const validTill = !isInv && b.valid_days ? dmy(addDays(b.date, b.valid_days)) : '';
+  // Column order like the shop's reference bill: Sl, HSN, item/purity, weights, metal value, VA (making) %, gross amount.
+  const hasLess = L.some(l => l.less_mg > 0);
+  const vaPct = l => (l.making_type === 'pct' ? Number(l.making_in) : l.metal ? Math.round((l.making * 10000) / value(l)) / 100 : 0);
   const cols = [
-    '#',
-    'Item',
-    'HSN',
-    'Gross wt',
-    'Net wt',
-    'Rate/g',
-    'Metal value',
-    'Making',
+    'Sl No.',
+    'HSN Code',
+    'Item Description / Purity',
+    'Gross Wt (g)',
+    ...(hasLess ? ['Stone/Other Wt (g)'] : []),
+    'Net Wt (g)',
+    'Metal Value',
+    'VA %',
+    'VA Amount',
     ...(hasExtra ? ['Stone + HM'] : []),
     ...(hasDisc ? ['Discount'] : []),
-    'Amount',
+    'Gross Amount',
   ];
   const terms = lines2list(s.bill.terms),
     assurance = lines2list(s.bill.assurance);
@@ -73,24 +77,20 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
   const row = (l, i) => (
     <tr key={i}>
       <td>{i + 1}</td>
+      <td>{l.hsn}</td>
       <td className="item">
         <b>
-          {l.desc || (l.metal_type === 'gold' ? 'Gold jewellery' : 'Silver article')} {l.purity}
+          {(l.desc || (l.metal_type === 'gold' ? 'Gold jewellery' : 'Silver article')).toUpperCase()} ({l.purity})
         </b>
         {l.pcs > 1 && ` · ${l.pcs} pcs`}
-        {(l.huid || l.less_mg > 0) && (
-          <div className="sub">{[l.huid && 'HUID ' + l.huid, l.less_mg && 'stone/less ' + W(l.less_mg) + ' g'].filter(Boolean).join(' · ')}</div>
-        )}
+        <div className="sub">{[l.huid && 'HUID ' + l.huid, `@ ₹${M(l.rate)}/g`].filter(Boolean).join(' · ')}</div>
       </td>
-      <td>{l.hsn}</td>
       <td className="n">{W(l.gross_mg)}</td>
+      {hasLess && <td className="n">{l.less_mg > 0 ? W(l.less_mg) : '—'}</td>}
       <td className="n">{W(l.net_mg)}</td>
-      <td className="n">{M(l.rate)}</td>
       <td className="n">{M(value(l))}</td>
-      <td className="n">
-        {M(l.making)}
-        {l.making_type === 'pct' && <div className="sub">{l.making_in}%</div>}
-      </td>
+      <td className="n">{vaPct(l).toFixed(2)}</td>
+      <td className="n">{M(l.making)}</td>
       {hasExtra && <td className="n">{extra(l) ? M(extra(l)) : '—'}</td>}
       {hasDisc && <td className="n">{l.discount ? M(l.discount) : '—'}</td>}
       <td className="n">
@@ -101,12 +101,13 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
   const totalRow = (
     <tr className="total">
       <td />
+      <td />
       <td>Total{sum('pcs') > L.length && ` · ${sum('pcs')} pcs`}</td>
-      <td />
       <td className="n">{W(sum('gross_mg'))}</td>
+      {hasLess && <td className="n">{W(sum('less_mg'))}</td>}
       <td className="n">{W(sum('net_mg'))}</td>
-      <td />
       <td className="n">{M(sum('metal') + sum('wastage'))}</td>
+      <td />
       <td className="n">{M(sum('making'))}</td>
       {hasExtra && <td className="n">{M(sum('stone') + sum('hallmark'))}</td>}
       {hasDisc && <td className="n">{M(sum('discount'))}</td>}
@@ -137,7 +138,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
           )}
         </tbody>
       </table>
-      {last && <div className="unit">Weight gram mein · HM = hallmark charge</div>}
+      {last && <div className="unit">Weight gram mein · VA = value addition (making) · HM = hallmark charge</div>}
     </div>
   );
   // Old gold, totals, bank / terms / signature: always on the last page.
@@ -191,24 +192,45 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
         </div>
       )}
       <div className="box cols sum">
+        <div className="amounts">
+          <div className="band">Invoice Summary</div>
+          <table>
+            <tbody>
+              <R k="Gross Amount" v={M(grossValue)} />
+              {hasDisc && <R k="Less: Discount" v={'− ' + M(sum('discount'))} />}
+              <R k="Taxable Amount" v={M(c.taxable)} />
+              <Gst x={b} pct={gstPct} />
+              {b.round_off !== 0 && <R k="Round off" v={(b.round_off > 0 ? '+ ' : '− ') + M(Math.abs(b.round_off))} />}
+              <R k="Invoice Total" v={'₹ ' + M(b.total)} cls="big" />
+            </tbody>
+          </table>
+        </div>
+        <div className="amounts">
+          <div className="band">Settlement Summary</div>
+          <table>
+            <tbody>
+              <R k="Invoice Total" v={M(b.total)} />
+              {b.old_value > 0 && <R k="Less: Purana gold / chandi" v={'− ' + M(b.old_value)} />}
+              <R k="Net Receivable" v={'₹ ' + M(b.payable)} cls="mid" />
+              {isInv &&
+                payments.map((p, i) => (
+                  <R
+                    key={i}
+                    k={`${p.mode === 'advance' ? `Advance${p.number ? ' ' + p.number : ''}` : p.mode === 'khata' ? `Khate se${p.number ? ' ' + p.number : ''}` : MODE_NAME[p.mode]}${
+                      p.fixed_mg ? ` (${W(p.fixed_mg)} g fix ${p.purity} @ ₹${M(p.rate)}/g)` : ''
+                    }${p.date !== b.date ? ' · ' + dmy(p.date) : ''}`}
+                    v={M(p.amount)}
+                  />
+                ))}
+              {isInv && <R k="Balance" v={'₹ ' + M(open)} cls="mid" />}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div className="box cols words-row">
         <div>
-          <span className="lbl">Invoice amount in words</span>
+          <span className="lbl">Amount in words</span>
           <p className="words">{words}</p>
-          {isInv && payments.length > 0 && (
-            <>
-              <span className="lbl">Payment</span>
-              <div>
-                {payments
-                  .map(
-                    p =>
-                      `${p.mode === 'advance' ? `Advance${p.number ? ' ' + p.number : ''}` : p.mode === 'khata' ? `Khate se${p.number ? ' ' + p.number : ''}` : MODE_NAME[p.mode]} ₹${M(p.amount)}${
-                        p.fixed_mg ? ` (${W(p.fixed_mg)} g rate fix ${p.purity} @ ₹${M(p.rate)}/g)` : ''
-                      }${p.date !== b.date ? ' (' + dmy(p.date) + ')' : ''}`,
-                  )
-                  .join(' · ')}
-              </div>
-            </>
-          )}
           {b.data.input?.note && (
             <>
               <span className="lbl">Note</span>
@@ -216,29 +238,8 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
             </>
           )}
         </div>
-        <div className="amounts">
-          <table>
-            <tbody>
-              <R k="Sub total" v={M(grossValue)} />
-              {hasDisc && <R k="Less: discount" v={'− ' + M(sum('discount'))} />}
-              {hasDisc && <R k="Taxable value" v={M(c.taxable)} />}
-              <Gst x={b} pct={gstPct} />
-              {b.round_off !== 0 && <R k="Round off" v={(b.round_off > 0 ? '+ ' : '− ') + M(Math.abs(b.round_off))} />}
-              <R k="Total" v={'₹ ' + M(b.total)} cls="big" />
-              {b.old_value > 0 && (
-                <>
-                  <R k="Less: purana gold/chandi" v={'− ' + M(b.old_value)} />
-                  <R k="Net payable" v={'₹ ' + M(b.payable)} cls="mid" />
-                </>
-              )}
-              {isInv && (
-                <>
-                  <R k="Received" v={M(b.payable - open)} />
-                  <R k="Balance" v={'₹ ' + M(open)} cls="mid" />
-                </>
-              )}
-            </tbody>
-          </table>
+        <div className="grand">
+          Total: <b>₹ {M(b.payable)}</b>
         </div>
       </div>
       <div className="box cols bottom">
@@ -313,7 +314,7 @@ export default function InvoiceDoc({ b, payments = [], open = 0, qr, words, s, c
         />
         <div className="box cols bill-to">
           <div>
-            <span className="lbl">Bill To</span>
+            <span className="lbl">Customer Details</span>
             <div className="cust">{b.customer_name || 'Cash customer'}</div>
             <div>{[b.mobile && 'Mobile: ' + b.mobile, b.address].filter(Boolean).join(' · ')}</div>
           </div>

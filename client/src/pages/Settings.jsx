@@ -22,6 +22,8 @@ const FIELDS = {
       gstin: 'GSTIN',
       pan: 'PAN',
       llpin: 'LLPIN',
+      proprietor: 'Proprietor',
+      website: 'Website',
       state_name: 'State',
       state_code: 'State code (jaise 09 UP)',
       logo: 'Logo (/logo.svg ya URL)',

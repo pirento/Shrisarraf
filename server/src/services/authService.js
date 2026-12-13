@@ -217,7 +217,7 @@ export async function forgotPassword({ email }, meta) {
   // not awaited: the answer takes the same time whether the account exists; a failed send is logged
   sendMail({
     to: u.email,
-    subject: 'GLGS: password badlo',
+    subject: 'Shri Sarraf: password badlo',
     text: `Namaste ${u.name || ''},\n\nNaya password rakhne ke liye ye link kholo (30 minute tak chalega, ek hi baar):\n${link}\n\nAgar ye aapne nahi maanga, to is email ko chhod do: aapka password nahi badlega.`,
   }).catch(e => logger.error('reset mail failed', { err: e.message }));
   await audit({ id: u._id, name: u.name }, 'password_reset_mail', 'user', u._id, {}, undefined, meta?.ip);

@@ -23,7 +23,7 @@ export const env = {
   accessTtl: e.ACCESS_TOKEN_TTL || '15m',
   refreshIdleMin: Number(e.REFRESH_IDLE_MINUTES || 30),
   refreshMaxHours: Number(e.REFRESH_MAX_HOURS || 12),
-  adminEmail: (e.ADMIN_EMAIL || 'glgs.jewellers.llp@gmail.com').toLowerCase(),
+  adminEmail: (e.ADMIN_EMAIL || 'ssj.bst@gmail.com').toLowerCase(),
   setupKey: e.SETUP_KEY || '',
   appUrl: (e.APP_URL || '').replace(/\/+$/, ''),
   smtpUrl: e.SMTP_URL || '',

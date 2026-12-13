@@ -52,5 +52,5 @@ export function checkTotp(secret, code, at = Date.now()) {
   const step = Math.floor(at / 30000);
   return [-1, 0, 1].some(d => crypto.timingSafeEqual(Buffer.from(hotp(secret, step + d)), Buffer.from(c)));
 }
-export const otpauthUrl = (secret, account, issuer = 'GLGS Jewellers') =>
+export const otpauthUrl = (secret, account, issuer = 'Shri Sarraf') =>
   `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;

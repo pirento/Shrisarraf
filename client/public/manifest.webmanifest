@@ -1,12 +1,12 @@
 {
-  "name": "GLGS JEWELLERS LLP",
-  "short_name": "GLGS",
+  "name": "SHRI SANJAY JEWELLERS",
+  "short_name": "Shri Sarraf",
   "description": "Billing, khata, girvi aur stock",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FBF3EC",
-  "theme_color": "#12394A",
+  "theme_color": "#3A0020",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
