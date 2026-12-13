@@ -1507,6 +1507,21 @@ body.has-overlay {
   max-width: 100%;
   max-height: 58px;
   margin: 2px auto 0;
+  position: relative;
+}
+/* round shop stamp, tilted like a rubber stamp, behind the signature */
+.inv .signspace {
+  position: relative;
+}
+.inv .signspace img.stamp-img {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 96px;
+  height: 96px;
+  max-height: none;
+  margin: 0;
+  transform: rotate(-14deg);
 }
 /* last row on page 1 of a two-page bill */
 .inv table.items tr.cont td {

@@ -49,7 +49,10 @@ export const lines2list = t =>
 export const SignBox = ({ s }) => (
   <div className="signbox">
     For: {s.shop.name}
-    <div className="signspace">{s.shop.signature && <img src={s.shop.signature} alt="" />}</div>
+    <div className="signspace">
+      {s.shop.stamp && <img className="stamp-img" src={s.shop.stamp} alt="" />}
+      {s.shop.signature && <img src={s.shop.signature} alt="" />}
+    </div>
     <b>Authorized Signatory</b>
   </div>
 );

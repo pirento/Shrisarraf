@@ -27,6 +27,7 @@ const FIELDS = {
       state_code: 'State code (jaise 09 UP)',
       logo: 'Logo (/logo.svg ya URL)',
       signature: 'Signature (/signature.png ya URL, khaali = bina sign)',
+      stamp: 'Stamp / mohar (/stamp.svg ya URL, khaali = bina stamp)',
     },
   ],
   bank: ['Bank (bill ke neeche)', { account_name: 'Account ka naam', bank: 'Bank', account_no: 'Account number', ifsc: 'IFSC', branch: 'Branch' }],

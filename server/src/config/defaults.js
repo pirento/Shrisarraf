@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS = {
     state_code: '09',
     logo: '/logo.svg',
     signature: '/signature.png',
+    stamp: '/stamp.svg',
   },
   bank: {
     account_name: 'SHRI SANJAY JEWELLERS',
