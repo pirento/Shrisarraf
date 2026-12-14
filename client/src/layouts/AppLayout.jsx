@@ -146,8 +146,8 @@ export default function AppLayout() {
           <span className="lockup">
             <img src="/logo.svg" alt="" />
             <span>
-              <b>Shri Sarraf</b>
-              <small>Gold &amp; Silver · Billing</small>
+              <b>Shri Sanjay Jewellers</b>
+              <small>Shri Sarraf · Billing</small>
             </span>
           </span>
         </NavLink>
