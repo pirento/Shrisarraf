@@ -404,32 +404,6 @@ a:focus-visible {
   opacity: 0.55;
 }
 /* shop name and address on the home page */
-.home .shop-id {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-style: normal;
-  margin-bottom: 22px;
-  padding: 12px 16px;
-  border-left: 4px solid var(--accent);
-  background: var(--card);
-  border-radius: 0 12px 12px 0;
-  max-width: 620px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.home .shop-id b {
-  font: 700 20px var(--head);
-  color: var(--ink);
-  letter-spacing: 0.02em;
-}
-.home .shop-id + .shop-id {
-  margin-top: -12px;
-}
-.home .shop-id a {
-  color: var(--ink);
-  font-weight: 600;
-}
 .home footer {
   position: relative;
   z-index: 2;
