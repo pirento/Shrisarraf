@@ -444,36 +444,6 @@ a:focus-visible {
     height: 480px;
   }
 }
-/* phone: login form first, no feature list / stats, no empty space at the bottom */
-@media (max-width: 700px) {
-  .home nav {
-    padding: 16px 20px;
-  }
-  .home nav .btn,
-  .hero ul.points,
-  .hero-stats,
-  .orb.b,
-  .orb.c {
-    display: none;
-  }
-  .hero {
-    flex: none;
-    gap: 20px;
-    padding: 4px 20px 24px;
-  }
-  .hero .login-card {
-    order: -1;
-  }
-  .hero .hero-title {
-    font-size: 30px;
-  }
-  .home .shop-id {
-    margin-bottom: 14px;
-  }
-  .home footer {
-    margin-top: auto;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 0.2s ease-out both;
