@@ -82,6 +82,10 @@ export default function Login() {
               Phone: <a href="tel:+919988855571">9988855571</a> · <a href="mailto:ssj.bst@gmail.com">ssj.bst@gmail.com</a> · GSTIN 09EANPK1505B1Z0
             </span>
           </address>
+          <div className="shop-id">
+            <b>SHRISARRAF.com</b>
+            <span>Ye humari website hai. Jald hi shuru hogi.</span>
+          </div>
           <span className="eyebrow">Gold · Chandi · Hisaab</span>
           <h1 className="hero-title">
             Dukaan ka poora hisaab, <mark>ek jagah.</mark>

@@ -423,6 +423,9 @@ a:focus-visible {
   color: var(--ink);
   letter-spacing: 0.02em;
 }
+.home .shop-id + .shop-id {
+  margin-top: -12px;
+}
 .home .shop-id a {
   color: var(--ink);
   font-weight: 600;
