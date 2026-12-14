@@ -75,13 +75,6 @@ export default function Login() {
       </nav>
       <section className="hero">
         <div className="rise">
-          <address className="shop-id">
-            <b>SHRI SANJAY JEWELLERS</b>
-            <span>Floor 1, Building No. 22, Sihari, Baboo Rammudela, Sonha Bazar, Sonha, Distt. Basti, Uttar Pradesh - 272190</span>
-            <span>
-              Phone: <a href="tel:+919988855571">9988855571</a> · <a href="mailto:ssj.bst@gmail.com">ssj.bst@gmail.com</a> · GSTIN 09EANPK1505B1Z0
-            </span>
-          </address>
           <span className="eyebrow">Gold · Chandi · Hisaab</span>
           <h1 className="hero-title">
             Dukaan ka poora hisaab, <mark>ek jagah.</mark>

@@ -46,13 +46,19 @@ export const lines2list = t =>
     .split('\n')
     .map(x => x.trim())
     .filter(Boolean);
+// Sign box: the round shop stamp (Settings → Bill) beside the owner's signature (Settings → Dukaan).
 export const SignBox = ({ s }) => (
   <div className="signbox">
     For: {s.shop.name}
     <div className="signspace">
-      {s.shop.stamp && <img className="stamp-img" src={s.shop.stamp} alt="" />}
-      {s.shop.signature && <img src={s.shop.signature} alt="" />}
+      {s.bill?.stamp !== false && <Stamp />}
+      {s.shop.signature && <img className="sign" src={s.shop.signature} alt="Signature" />}
     </div>
     <b>Authorized Signatory</b>
   </div>
 );
+
+// Round shop stamp (client/public/stamp.svg): shop name, Sonha Bazar, Basti (U.P.) and GSTIN.
+export function Stamp() {
+  return <img className="seal" src="/stamp.svg" alt="Mohar: Shri Sanjay Jewellers" />;
+}
