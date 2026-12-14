@@ -118,6 +118,28 @@ Done:
 - On "Naya grahak" an old mobile shows "Is mobile se pehle se khata hai" with "Khata kholo" (that form refuses a duplicate mobile anyway).
 - The server already keeps one khata per mobile number (`upsertParty`); the suggestions stop the same person being typed in under a second mobile or a different spelling. e2e checks the bill form.
 
+## Phase 16 notes (owner: signature and stamp on prints, Dec 2026)
+
+- **Signature:** Settings → Dukaan → "Signature": choose a photo of the signature on white paper. The app makes the paper clear (keeps the dark ink), crops it, sizes it to at most 600 × 240 and saves it as a PNG data URL in `shop.signature`. The server accepts only a PNG data URL up to 300 KB. It is stored in the settings (served only to logged-in users), not in the public site files. "Signature hatao" removes it.
+- **Stamp:** a round seal drawn from the settings (shop name round the top, the last part of the address round the bottom, a star in the middle), stamp-ink blue. Settings → Bill → "Sign ke saath gol mohar" turns it off.
+- Both print in every sign box (invoice / quotation, credit note, registers, purchase voucher, karigar and girvi prints): signature over the seal, above "Authorized Signatory". Old bills print the current signature too (it is not part of the saved shop snapshot). Invoice page counts are unchanged.
+- The owner's signature photo was cleaned for upload outside the repo; it is not committed.
+- Fix (owner: "stamp lag gaya par signature nahi laga"): phone photos have shaded paper. The first version used one fixed brightness cut-off, so the shade counted as ink: the "signature" became the whole grey photo with a tiny sign in the middle. Now each point is compared with the paper brightness around it (the photo shrunk in halves and stretched back), rows/columns with only a speck or two are ignored when cropping, and a see-through PNG counts as white paper. After a photo is chosen the field says to press "Settings save karo" (nothing is saved before that). The e2e uses a shaded square photo and checks the saved sign is cropped to the ink.
+
+## Phase 17 notes (owner: dashboard redesign, "Plan B" galla view, Dec 2026)
+
+- Three dashboard designs were shown on a design canvas (A: "aaj ka kaam" to-do list, B: galla / counter view, C: month view for the owner). The owner chose **B**. A was built first and is kept in git history (commit 5c7fa90) in case parts of it are wanted later.
+- The dashboard is now one day (Aaj / Kal / any date): a dark "galla" box with the cash that should be in the drawer (morning cash + cash in − cash out), cash in, UPI / bank in (not in the drawer) and cash out with its reasons; every payment of the day in a table (time, what, cash, UPI / bank, totals); sale, gold / chandi sold, old gold bought, gold and chandi in stock, total udhaar; the rate board as tiles; "Din band karo".
+- **Din band karo** (new): count the drawer and save it (`POST /dashboard/close`, model `DayClose`, one per date; counting again replaces it; CA cannot). The app shows "barabar" or the gap (kam / zyada). The next day's morning cash = the last count + the cash of any days after it that were not counted. Until the first count the box says the morning cash is not known and shows only the day's cash in − out.
+- Removed from the dashboard (still in their own pages / reports): the 7-day sale chart, girvi and advance cards, the date range. The dashboard API no longer sends them.
+- Brought back on the owner's ask: "Khuli quotation" (count, opens the open-quotation list), "Sabse zaroori udhaar" (top 5: name, mobile, Overdue tag, days) and "Haal ke bill" (last 6 with quotation / status tags). The two lists sit under the day's entries; the quotation card is beside them.
+- **Kharcha likho** (owner: "kuch bacha hai to bana do"): today's shop expense (chai, majdoori, bijli...) with amount, mode (cash from the galla / UPI / bank) and what it was for (required). It is a payment with source `kharcha`, direction out, no party and no khata entry (`POST /kharcha`, number `KH/<FY>/n`, CA cannot), so the galla, day book, cash book and payment register count it with no report change. A wrong one: the owner presses "Hatao" on its dashboard row (the usual DELETE confirm; audit keeps a copy).
+- Owner: "Kharcha likho upar theek nahi lag raha, niche kar do". The button left the top toolbar (only "+ Naya bill" and "Purana gold kharid" stay there); a "Dukaan ka kharcha" card now sits in the right column just above "Din band karo" (today only), and the form opens in that card in one column.
+
+## Outside copy check (Dec 2026)
+
+- Owner shared `Glgs-llp-main.zip` (said a developer is building on it). Every file matches commit `7db9496` (PR #27 merge, 13-12-2026) exactly: no new work in it. It lacks PR #28 / #29 (signature + stamp, galla dashboard, din band, kharcha). A full project write-up for that developer (screens, design, tech, issues) is the doc "GLGS Jewellers app: poora project aur zip project se tulna". Anyone working on the app must clone GitHub `main`, not the zip; pushing the zip's code to `main` would roll the live site back.
+
 ## Deploy notes (Hostinger Business hosting)
 
 - Live site: `https://pirento-blank.online` (was the temporary `full-lightcoral-opossum-36.hostingersite.com`; Node 22, build script `build`, entry `server/src/server.js`, auto-deploy on push to `main`). The other site on the account belongs to another project; leave it alone.
